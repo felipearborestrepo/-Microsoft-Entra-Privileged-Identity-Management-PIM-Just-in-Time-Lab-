@@ -1,7 +1,7 @@
 # 🔐 Microsoft Entra Privileged Identity Management (PIM) Lab  
 ## Global Administrator – Just-In-Time Access Implementation
 
-![Banner](images/banner.png)
+<img width="1536" height="1024" alt="c329f303-bedb-4297-8818-a8fcbe6bbeff" src="https://github.com/user-attachments/assets/beffb88e-4828-4158-ba9b-368621888388" />
 
 ---
 
