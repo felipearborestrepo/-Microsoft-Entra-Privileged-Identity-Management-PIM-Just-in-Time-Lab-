@@ -1,157 +1,219 @@
-# 🛡️ Microsoft Entra Privileged Identity Management (PIM) Lab  
-### Just-In-Time Global Administrator | IAM Security Project
+# 🔐 Microsoft Entra Privileged Identity Management (PIM) Lab  
+## Global Administrator – Just-In-Time Access Implementation
+
+![Banner](images/banner.png)
 
 ---
 
-## 📌 Overview
+## 📌 Project Overview
 
-This project demonstrates the implementation of Microsoft Entra Privileged Identity Management (PIM) to control privileged access using Just-In-Time (JIT) role activation.
+This lab demonstrates how to implement **Microsoft Entra Privileged Identity Management (PIM)** to protect highly privileged roles using **Just-In-Time (JIT)** access.
 
-Instead of permanent administrative access, roles are assigned as eligible, requiring MFA, justification, and time-bound activation.
-
-This lab simulates how enterprises secure administrator privileges under a Zero Trust and Least Privilege model.
+The objective of this project was to remove standing Global Administrator access and replace it with a secure, auditable, time-bound elevation model.
 
 ---
 
-## 🏗️ Environment
+## 🧠 Skills Demonstrated
 
-- Microsoft Entra ID tenant  
-- Microsoft Entra Privileged Identity Management  
-- Break-glass administrator account  
-- Standard user account  
-- Azure Portal  
-
----
-
-## 🛠️ Technologies
-
-- Microsoft Entra ID  
+- Microsoft Entra ID (Azure AD)  
 - Privileged Identity Management (PIM)  
-- Azure RBAC  
-- Multi-Factor Authentication  
-- Identity Governance  
+- Just-In-Time role activation  
+- Azure MFA enforcement  
+- Role-based access control (RBAC)  
+- Privileged access auditing  
+- Identity governance best practices  
 
 ---
 
-## 🔐 Security Controls Implemented
+## 🧰 Tools & Platform
 
-- Eligible admin roles (no standing privileges)  
-- MFA enforcement  
-- Justification on activation  
-- Time-bound elevation  
-- Role auditing  
-- Privileged role monitoring  
+- Microsoft Azure Portal  
+- Microsoft Entra ID  
+- Microsoft Entra Privileged Identity Management (P2)  
 
 ---
 
-# ⚙️ Lab Build – Step-by-Step Implementation
+# 🛠️ Step-by-Step Implementation
 
 ---
 
-## ✅ Step 1 — Verify Tenant & Accounts
+## 1️⃣ Access Privileged Identity Management
 
-Microsoft Entra admin center
-→ Identity
-→ Users
-→ Confirm:
-   - Break-glass admin account exists
-   - Standard user account exists
-✔ Emergency access account available
-✔ Primary user not permanently privileged
+Path:
 
-## ✅ Step 2 — Open Privileged Identity Management
-Azure Portal
-→ Search "Privileged Identity Management"
-→ Open PIM
-→ Select "Microsoft Entra roles"
-✔ Confirms PIM is enabled
-✔ Opens privileged role management dashboard
+Azure Portal → Microsoft Entra ID → Privileged Identity Management
 
-## ✅ Step 3 — Configure Global Administrator Role Settings
-text
+Confirmed PIM availability and accessed Microsoft Entra roles.
+
+📸 Screenshot: PIM Quick start  
+
+
+---
+
+## 2️⃣ Add Eligible Assignment (No Standing Privileges)
+
+Path:
+
+PIM → Microsoft Entra roles → Roles → Global Administrator → Assignments → Add assignments
+
+Configuration:
+
+- Role: Global Administrator  
+- Member: Felipe Restrepo  
+- Assignment type: Eligible  
+- Permanently eligible: ✅  
+
+This ensures the account has **no permanent admin power**.
+
+📸 Screenshots:  
+
+<img width="1365" height="303" alt="Screenshot 2026-01-12 084947" src="https://github.com/user-attachments/assets/17cd3f48-bfb8-4fb1-a61d-4207cf1628d8" />
+
+<img width="1039" height="605" alt="Screenshot 2026-01-12 085039" src="https://github.com/user-attachments/assets/c42d26db-0f10-4708-abd3-d89c582cdd2e" />
+
+<img width="618" height="604" alt="Screenshot 2026-01-12 085103" src="https://github.com/user-attachments/assets/724940fe-7abc-43a8-9de2-fec940d8108e" />
+
+<img width="648" height="601" alt="Screenshot 2026-01-12 085217" src="https://github.com/user-attachments/assets/7206ce9a-a4a7-4b7e-9ff0-04dcd97695df" />
+
+---
+
+## 3️⃣ Verify Eligible Role Assignment
+
+Path:
+
+PIM → My roles → Eligible assignments
+
+Confirmed Global Administrator role appears as **Eligible**.
+
+📸 Screenshot:  
+
+<img width="1361" height="603" alt="Screenshot 2026-01-12 085246" src="https://github.com/user-attachments/assets/75295d6d-1d2c-4ec3-a1b1-b2a19fb05f6f" />
+
+---
+
+## 4️⃣ Configure Global Administrator Role Settings
+
+Path:
+
+Global Administrator → Role settings → Edit
+
+### 🔧 Activation Configuration
+
+- ✅ Activation maximum duration: **1 hour**
+- ✅ Require Azure MFA  
+- ✅ Require justification  
+- ❌ Ticket requirement disabled  
+- ❌ Approval disabled (lab scope)
+
+📸 Screenshot:  
+
+<img width="118" height="122" alt="Screenshot 2026-01-12 085400" src="https://github.com/user-attachments/assets/c445537e-6123-4697-9280-e0e7b35c0fe6" />
+
+<img width="490" height="574" alt="Screenshot 2026-01-12 085458" src="https://github.com/user-attachments/assets/c3d24c68-be4f-4044-9d28-06792c95c56a" />
+
+<img width="556" height="247" alt="Screenshot 2026-01-12 085514" src="https://github.com/user-attachments/assets/b13b57fb-464a-42d7-8b7c-ae65c4e27fcb" />
+
+<img width="645" height="610" alt="Screenshot 2026-01-12 085658" src="https://github.com/user-attachments/assets/ce0d8c3f-e5ab-440d-baf1-578b85a401fc" />
+
+---
+
+## 5️⃣ Configure Assignment Security Controls
+
+Path:
+
+Role settings → Assignment tab
+
+yaml
 Copy code
-PIM
-→ Microsoft Entra roles
-→ Roles
-→ Global Administrator
-→ Role settings → Edit
-Configured:
 
-text
+Settings applied:
+
+- ✅ Allow permanent eligible assignment  
+- ❌ Disable permanent active assignment  
+- ✅ Require MFA on active assignment  
+- ✅ Require justification  
+
+📸 Screenshot:  
+`/images/assignment-settings.png`
+
+---
+
+## 6️⃣ Activate Global Administrator Role (Felipe’s Account)
+
+Path:
+
+PIM → My roles → Activate
+
+yaml
 Copy code
-Activation:
-- Maximum activation time: 8 hours
-- Require Azure MFA: Enabled
-- Require justification: Enabled
-- Require approval: Disabled (lab)
 
-Assignment:
-- Allow permanent eligible assignment: Enabled
-✔ Enforces strong authentication
-✔ Removes standing privilege risk
+Entered:
 
-## ✅ Step 4 — Assign Eligible Global Administrator
-text
+- Duration: 1 hour  
+- Reason: `PIM Just-in-time project`
+
+Azure MFA challenge completed.
+
+📸 Screenshots:  
+`/images/activate-role.png`  
+`/images/activation-success.png`
+
+---
+
+## 7️⃣ Confirm Active Privileged Role
+
+Path:
+
+My roles → Active assignments
+
+yaml
 Copy code
-Global Administrator
-→ Assignments
-→ Add assignments
-text
+
+Verified role status changed to **Activated** with expiration time.
+
+📸 Screenshot:  
+`/images/active-role.png`
+
+---
+
+## 8️⃣ Review Privileged Audit History
+
+Path:
+
+PIM → My audit history
+
+yaml
 Copy code
-Role: Global Administrator
-Type: Eligible
-Member: Felipe Restrepo
-Scope: Directory
-✔ User becomes eligible, not permanent admin
-✔ No immediate privileged access
 
-## ✅ Step 5 — Verify Eligible Assignment
-text
-Copy code
-PIM
-→ My roles
-→ Microsoft Entra roles
-→ Eligible assignments
-Expected:
+Confirmed logs for:
 
-Role: Global Administrator
-Status: Eligible
-Action: Activate
-✔ Confirms JIT configuration
+- Role assignment request  
+- Role activation  
+- Successful elevation  
+- Approval and processing trail  
 
-## ✅ Step 6 — Activate Role (Just-In-Time Access)
+📸 Screenshot:  
+`/images/audit-history.png`
 
-My roles
-→ Global Administrator
-→ Activate
-During activation:
+---
 
-- Enter justification
-- Complete MFA challenge
-- Select activation duration
-- Submit
-✔ Privileged access granted temporarily
-✔ MFA and audit enforced
+# ✅ Final Results
 
-## ✅ Step 7 — Confirm Active Privileged Session
+- No standing Global Administrator privileges  
+- Time-bound elevation (1 hour)  
+- MFA-enforced activation  
+- Justification required  
+- Full audit visibility  
+- Enterprise IAM best-practice applied  
 
-My roles
-→ Active assignments
-Expected:
+---
 
-Role: Global Administrator
-State: Active
-End time: [timestamp]
-✔ Confirms successful elevation
+# 🔍 Security Concepts Demonstrated
 
-## ✅ Step 8 — Validate Audit & Monitoring
-
-PIM
-→ Activity
-→ Audit history
-Verified:
-
-- Role assignment events
-- Activation requests
-- Elevation timestamps
-- Requestor identity
+- Just-In-Time access  
+- Least privilege  
+- Privileged role governance  
+- Zero Trust identity controls  
+- Break-glass vs operational admin separation  
+ 
+- Break-glass vs operational admin separation  
