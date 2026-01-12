@@ -47,6 +47,7 @@ Confirmed PIM availability and accessed Microsoft Entra roles.
 
 📸 Screenshot: PIM Quick start  
 
+<img width="1360" height="606" alt="image" src="https://github.com/user-attachments/assets/d0f5963e-43b8-429e-8d21-168c128081eb" />
 
 ---
 
@@ -115,6 +116,7 @@ Global Administrator → Role settings → Edit
 
 <img width="645" height="610" alt="Screenshot 2026-01-12 085658" src="https://github.com/user-attachments/assets/ce0d8c3f-e5ab-440d-baf1-578b85a401fc" />
 
+
 ---
 
 ## 5️⃣ Configure Assignment Security Controls
@@ -122,9 +124,6 @@ Global Administrator → Role settings → Edit
 Path:
 
 Role settings → Assignment tab
-
-yaml
-Copy code
 
 Settings applied:
 
@@ -134,18 +133,20 @@ Settings applied:
 - ✅ Require justification  
 
 📸 Screenshot:  
-`/images/assignment-settings.png`
+
+<img width="563" height="603" alt="Screenshot 2026-01-12 085742" src="https://github.com/user-attachments/assets/ddf86c27-c03d-402a-a16b-7ce34acb9e71" />
+
+<img width="1362" height="603" alt="Screenshot 2026-01-12 090440" src="https://github.com/user-attachments/assets/abf11731-aeb8-4b9d-a257-2f9864f29d32" />
 
 ---
 
 ## 6️⃣ Activate Global Administrator Role (Felipe’s Account)
 
+<img width="219" height="51" alt="Screenshot 2026-01-12 090520" src="https://github.com/user-attachments/assets/13d5a253-debe-4cf7-8d8f-c35017109533" />
+
 Path:
 
 PIM → My roles → Activate
-
-yaml
-Copy code
 
 Entered:
 
@@ -155,8 +156,12 @@ Entered:
 Azure MFA challenge completed.
 
 📸 Screenshots:  
-`/images/activate-role.png`  
-`/images/activation-success.png`
+
+<img width="1276" height="344" alt="Screenshot 2026-01-12 090538" src="https://github.com/user-attachments/assets/d2a17c8a-f9f1-47e0-83b1-37bdbe33c3f6" />
+
+<img width="588" height="552" alt="Screenshot 2026-01-12 090638" src="https://github.com/user-attachments/assets/d2e1706b-4666-4894-b065-4ef58808e2e2" />
+
+<img width="597" height="562" alt="Screenshot 2026-01-12 091012" src="https://github.com/user-attachments/assets/19262ab5-c57a-4375-b353-c4d0c3381a6f" />
 
 ---
 
@@ -166,13 +171,11 @@ Path:
 
 My roles → Active assignments
 
-yaml
-Copy code
-
 Verified role status changed to **Activated** with expiration time.
 
 📸 Screenshot:  
-`/images/active-role.png`
+
+<img width="1359" height="365" alt="Screenshot 2026-01-12 091128" src="https://github.com/user-attachments/assets/b44c7d60-f432-4b9f-a1ab-385f587015b0" />
 
 ---
 
@@ -182,9 +185,6 @@ Path:
 
 PIM → My audit history
 
-yaml
-Copy code
-
 Confirmed logs for:
 
 - Role assignment request  
@@ -193,7 +193,8 @@ Confirmed logs for:
 - Approval and processing trail  
 
 📸 Screenshot:  
-`/images/audit-history.png`
+
+<img width="1356" height="375" alt="Screenshot 2026-01-12 091223" src="https://github.com/user-attachments/assets/7b5565b6-72ac-40d6-99df-277de153237e" />
 
 ---
 
